@@ -49,6 +49,8 @@ def ejecutar_sistema():
             registrar_libro(catalogo_libros)
         elif opcion == "2":
             cargar_catalogo_demo(catalogo_libros)
+        elif opcion == "3":
+            registrar_venta(catalogo_libros)
         else:
             print("Opción en construcción...")
 
