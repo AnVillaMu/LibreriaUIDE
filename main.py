@@ -121,8 +121,34 @@ def clasificar_estado_stock(stock):
     else:
         return "DISPONIBLE"
 
-   
-    
+def registrar_venta(catalogo):
+    if not catalogo:
+        print("No hay libros en el catálogo.")
+        return
+
+    codigo = input("\nCódigo del libro a vender: ").strip()
+    libro = buscar_libro_por_codigo(catalogo, codigo)
+
+    if libro is None:
+        print("Código no encontrado.")
+        return
+
+    if libro["stock"] == 0:
+        print("Libro agotado.")
+        return
+
+    print(f"Libro: {libro['titulo']} | Precio: ${libro['precio']:.2f} | Disponibles: {libro['stock']}")
+    cantidad = pedir_numero_positivo("Cantidad a vender: ", es_entero=True)
+
+    if cantidad == 0 or cantidad > libro["stock"]:
+        print("Cantidad inválida o stock insuficiente.")
+        return
+
+    subtotal = libro["precio"] * cantidad
+    libro["stock"] -= cantidad
+    libro["vendidos"] += cantidad
+    print(f"Venta registrada. Subtotal: ${subtotal:.2f}")
+
 if __name__ == "__main__":
     ejecutar_sistema()
 
