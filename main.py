@@ -208,6 +208,16 @@ def generar_reporte(catalogo):
         pct = (cant / total_vendidos * 100) if total_vendidos > 0 else 0
         print(f" - {fmt}: {cant} unidades ({pct:.1f}%)")
 
+        print(f"\nIngresos acumulados: ${ingresos:.2f} | Proyección trimestral: ${ingresos * 3:.2f}")
+
+    urgentes = [l["titulo"] for l in catalogo_ordenado if l["stock"] <= UMBRAL_STOCK_BAJO]
+    if urgentes:
+        print("Alertas de reposición:", ", ".join(urgentes))
+
+
+
+
+        
 if __name__ == "__main__":
     ejecutar_sistema()
 
