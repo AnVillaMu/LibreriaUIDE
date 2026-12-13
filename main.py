@@ -146,10 +146,20 @@ def registrar_venta(catalogo):
         print("Cantidad inválida o stock insuficiente.")
         return
 
+# Calcular subtotal, descuento y total con IVA
     subtotal = libro["precio"] * cantidad
+    descuento = subtotal * DESCUENTO_VOLUMEN if cantidad >= CANTIDAD_MIN_DESCUENTO else 0.0
+    total = (subtotal - descuento) * (1 + IVA)
+
     libro["stock"] -= cantidad
     libro["vendidos"] += cantidad
-    print(f"Venta registrada. Subtotal: ${subtotal:.2f}")
+
+    print(f"\nSubtotal: ${subtotal:.2f} | Descuento: -${descuento:.2f} | Total con IVA: ${total:.2f}")
+    print(f"Stock restante: {libro['stock']} ({clasificar_estado_stock(libro['stock'])})")
+
+
+
+    
 
 if __name__ == "__main__":
     ejecutar_sistema()
