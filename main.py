@@ -28,6 +28,7 @@ def buscar_libro_por_codigo(catalogo, codigo):
             return libro
     return None
 
+# Función principal del sistema
 def ejecutar_sistema():
     catalogo_libros = []
 
@@ -84,6 +85,30 @@ def registrar_libro(catalogo):
         "vendidos": 0
     })
     print(f"Libro '{titulo}' guardado con éxito.")
+
+    # Función para cargar datos de prueba
+
+def cargar_catalogo_demo(catalogo):
+    if catalogo:
+        print("El catálogo ya tiene libros cargados.")
+        return
+
+    ejemplos = [
+        ("LIB01", "Cien Años de Soledad", "G. García Márquez", "Novela", "Físico", 18.50, 8, 14),
+        ("LIB02", "Python para Todos", "Raúl González", "Tecnología", "Digital", 12.00, 20, 22),
+        ("LIB03", "Hábitos Atómicos", "James Clear", "Desarrollo Personal", "Físico", 21.00, 2, 19),
+        ("LIB04", "Breves Respuestas", "Stephen Hawking", "Ciencia", "Físico", 16.00, 5, 9),
+        ("LIB05", "IA en la Actualidad", "Kai-Fu Lee", "Tecnología", "Físico", 22.50, 3, 15),
+        ("LIB06", "1984", "George Orwell", "Novela", "Digital", 9.50, 15, 11),
+    ]
+
+    for cod, tit, aut, gen, fmt, pre, stk, ven in ejemplos:
+        catalogo.append({
+            "codigo": cod, "titulo": tit, "autor": aut,
+            "genero": gen, "formato": fmt, "precio": pre,
+            "stock": stk, "vendidos": ven
+        })
+    print("Se cargaron 6 libros de prueba.")
 
 if __name__ == "__main__":
     ejecutar_sistema()
