@@ -186,6 +186,27 @@ def generar_reporte(catalogo):
     for libro in catalogo_ordenado:
         estado = clasificar_estado_stock(libro["stock"])
         print(f"{libro['codigo']:<8} {libro['titulo'][:24]:<25} {libro['formato']:<10} {libro['stock']:<7} {estado}")
+    
+    # Estadísticas de ventas
+        por_genero = {}
+    por_formato = {"Físico": 0, "Digital": 0}
+    total_vendidos = 0
+    ingresos = 0.0
+
+    for libro in catalogo_ordenado:
+        total_vendidos += libro["vendidos"]
+        ingresos += libro["vendidos"] * libro["precio"]
+        por_genero[libro["genero"]] = por_genero.get(libro["genero"], 0) + libro["vendidos"]
+        por_formato[libro["formato"]] = por_formato.get(libro["formato"], 0) + libro["vendidos"]
+
+    print("\nVentas por género:")
+    for gen, cant in por_genero.items():
+        print(f" - {gen}: {cant} unidades")
+
+    print("\nComparativa Físico vs Digital:")
+    for fmt, cant in por_formato.items():
+        pct = (cant / total_vendidos * 100) if total_vendidos > 0 else 0
+        print(f" - {fmt}: {cant} unidades ({pct:.1f}%)")
 
 if __name__ == "__main__":
     ejecutar_sistema()
