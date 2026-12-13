@@ -20,7 +20,7 @@ def pedir_numero_positivo(mensaje, es_entero=False):
         except ValueError:
             print("Error: ingresa un número válido.")
 
-#for para evitar codigo repetidos 
+#for para recorrer la lista, y para evitar codigo repetidos 
 
 def buscar_libro_por_codigo(catalogo, codigo):
     for libro in catalogo:
@@ -47,8 +47,41 @@ def ejecutar_sistema():
         else:
             print("Opción en construcción...")
 
+def registrar_libro(catalogo):
+    print("\n--- NUEVO LIBRO ---")
+    codigo = input("Código (ej. LIB01): ").strip().upper()
+    if not codigo:
+        codigo = f"LIB{len(catalogo) + 1:02d}"
 
+    if buscar_libro_por_codigo(catalogo, codigo) is not None:
+        print("Ese código ya está registrado.")
+        return
 
+    titulo = input("Título: ").strip() or "Sin título"
+    autor = input("Autor: ").strip() or "Anónimo"
+
+    print("Género: [1] Tecnología  [2] Novela  [3] Ciencia  [4] Desarrollo Personal")
+    op_gen = input("Selecciona (1-4): ").strip()
+    generos = {"1": "Tecnología", "2": "Novela", "3": "Ciencia", "4": "Desarrollo Personal"}
+    genero = generos.get(op_gen, "General")
+
+    op_fmt = input("Formato: [1] Físico  [2] Digital: ").strip()
+    formato = "Digital" if op_fmt == "2" else "Físico"
+
+    precio = pedir_numero_positivo("Precio ($): ", es_entero=False)
+    stock = pedir_numero_positivo("Stock inicial: ", es_entero=True)
+
+    catalogo.append({
+        "codigo": codigo,
+        "titulo": titulo,
+        "autor": autor,
+        "genero": genero,
+        "formato": formato,
+        "precio": round(precio, 2),
+        "stock": stock,
+        "vendidos": 0
+    })
+    print(f"Libro '{titulo}' guardado con éxito.")
 
 if __name__ == "__main__":
     ejecutar_sistema()
