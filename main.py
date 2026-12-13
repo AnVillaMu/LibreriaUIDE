@@ -6,6 +6,7 @@ CANTIDAD_MIN_DESCUENTO = 3
 UMBRAL_STOCK_BAJO = 3         # Aviso cuando queden 3 o menos
 IVA = 0.15                    # 15% de impuesto
 
+# validacion que ingresen un numero valido
 def pedir_numero_positivo(mensaje, es_entero=False):
     # Repite hasta que el usuario escriba un número válido >= 0
     while True:
@@ -18,6 +19,14 @@ def pedir_numero_positivo(mensaje, es_entero=False):
                 return valor
         except ValueError:
             print("Error: ingresa un número válido.")
+
+#for para evitar codigo repetidos 
+
+def buscar_libro_por_codigo(catalogo, codigo):
+    for libro in catalogo:
+        if libro["codigo"].upper() == codigo.upper():
+            return libro
+    return None
 
 def ejecutar_sistema():
     catalogo_libros = []
