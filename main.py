@@ -44,6 +44,8 @@ def ejecutar_sistema():
         if opcion == "0":
             print("Saliendo del sistema...")
             break
+        elif opcion == "1":
+            registrar_libro(catalogo_libros)
         else:
             print("Opción en construcción...")
 
