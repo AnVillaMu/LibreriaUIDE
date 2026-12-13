@@ -51,6 +51,8 @@ def ejecutar_sistema():
             cargar_catalogo_demo(catalogo_libros)
         elif opcion == "3":
             registrar_venta(catalogo_libros)
+        elif opcion == "4":
+            generar_reporte(catalogo_libros)
 
         else:
             print("Opción en construcción...")
@@ -177,7 +179,13 @@ def generar_reporte(catalogo):
     for libro in catalogo:
         estado = clasificar_estado_stock(libro["stock"])
         print(f"{libro['codigo']:<8} {libro['titulo'][:24]:<25} {libro['formato']:<10} {libro['stock']:<7} {estado}")
-    
+
+    # Ordenar de más vendido a menos vendido
+    catalogo_ordenado = sorted(catalogo, key=lambda x: x["vendidos"], reverse=True)
+
+    for libro in catalogo_ordenado:
+        estado = clasificar_estado_stock(libro["stock"])
+        print(f"{libro['codigo']:<8} {libro['titulo'][:24]:<25} {libro['formato']:<10} {libro['stock']:<7} {estado}")
 
 if __name__ == "__main__":
     ejecutar_sistema()
