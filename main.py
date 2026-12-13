@@ -6,6 +6,19 @@ CANTIDAD_MIN_DESCUENTO = 3
 UMBRAL_STOCK_BAJO = 3         # Aviso cuando queden 3 o menos
 IVA = 0.15                    # 15% de impuesto
 
+def pedir_numero_positivo(mensaje, es_entero=False):
+    # Repite hasta que el usuario escriba un número válido >= 0
+    while True:
+        try:
+            dato = input(mensaje).strip()
+            valor = int(dato) if es_entero else float(dato)
+            if valor < 0:
+                print("Error: no se permiten números negativos.")
+            else:
+                return valor
+        except ValueError:
+            print("Error: ingresa un número válido.")
+
 def ejecutar_sistema():
     catalogo_libros = []
 
@@ -26,5 +39,9 @@ def ejecutar_sistema():
             print("Opción en construcción...")
 
 
+
+
 if __name__ == "__main__":
     ejecutar_sistema()
+
+    
