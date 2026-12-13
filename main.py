@@ -112,6 +112,17 @@ def cargar_catalogo_demo(catalogo):
         })
     print("Se cargaron 6 libros de prueba.")
 
+# Función para clasificar el estado del stock
+def clasificar_estado_stock(stock):
+    if stock == 0:
+        return "AGOTADO"
+    elif stock <= UMBRAL_STOCK_BAJO:
+        return "STOCK CRÍTICO"
+    else:
+        return "DISPONIBLE"
+
+   
+    
 if __name__ == "__main__":
     ejecutar_sistema()
 
