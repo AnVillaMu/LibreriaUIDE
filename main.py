@@ -214,10 +214,19 @@ def generar_reporte(catalogo):
     if urgentes:
         print("Alertas de reposición:", ", ".join(urgentes))
 
+def buscar_libro_texto(catalogo):
+    termino = input("\nEscribe título o género a buscar: ").strip().lower()
+    encontrados = [l for l in catalogo if termino in l["titulo"].lower() or termino in l["genero"].lower()]
+
+    if not encontrados:
+        print("No hubo coincidencias.")
+        return
+
+    for l in encontrados:
+        print(f"[{l['codigo']}] {l['titulo']} - {l['genero']} (${l['precio']:.2f} | Stock: {l['stock']})")
 
 
 
-        
 if __name__ == "__main__":
     ejecutar_sistema()
 
