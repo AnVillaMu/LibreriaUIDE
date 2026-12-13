@@ -51,6 +51,7 @@ def ejecutar_sistema():
             cargar_catalogo_demo(catalogo_libros)
         elif opcion == "3":
             registrar_venta(catalogo_libros)
+
         else:
             print("Opción en construcción...")
 
@@ -157,6 +158,12 @@ def registrar_venta(catalogo):
     print(f"\nSubtotal: ${subtotal:.2f} | Descuento: -${descuento:.2f} | Total con IVA: ${total:.2f}")
     print(f"Stock restante: {libro['stock']} ({clasificar_estado_stock(libro['stock'])})")
 
+    if cantidad == 0:
+        print("Operación cancelada.")
+        return
+    if cantidad > libro["stock"]:
+        print(f"Stock insuficiente. Solo quedan {libro['stock']} unidades.")
+        return
 
 
     
