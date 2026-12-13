@@ -53,6 +53,8 @@ def ejecutar_sistema():
             registrar_venta(catalogo_libros)
         elif opcion == "4":
             generar_reporte(catalogo_libros)
+        elif opcion == "5":
+            buscar_libro_texto(catalogo_libros)
 
         else:
             print("Opción en construcción...")
