@@ -165,7 +165,18 @@ def registrar_venta(catalogo):
         print(f"Stock insuficiente. Solo quedan {libro['stock']} unidades.")
         return
 
+def generar_reporte(catalogo):
+    if not catalogo:
+        print("El catálogo está vacío.")
+        return
 
+    print("\n" + "-" * 75)
+    print(f"{'CÓDIGO':<8} {'TÍTULO':<25} {'FORMATO':<10} {'STOCK':<7} {'ESTADO'}")
+    print("-" * 75)
+
+    for libro in catalogo:
+        estado = clasificar_estado_stock(libro["stock"])
+        print(f"{libro['codigo']:<8} {libro['titulo'][:24]:<25} {libro['formato']:<10} {libro['stock']:<7} {estado}")
     
 
 if __name__ == "__main__":
